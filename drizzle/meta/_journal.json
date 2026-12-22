@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797963432154,
+      "tag": "0000_pale_serpent_society",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797963784641,
+      "tag": "0001_organic_redwing",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797965150190,
+      "tag": "0002_fuzzy_zarek",
+      "breakpoints": true
+    }
+  ]
+}

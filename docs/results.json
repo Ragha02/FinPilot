@@ -1,0 +1,34 @@
+{
+  "metrics": {
+    "arithmeticMatches": 2000,
+    "arithmeticTotal": 2000,
+    "oneRupeeErrorsDetected": 2000,
+    "amountMatches": 305,
+    "amountTotal": 500,
+    "missing": 195,
+    "wrong": 0
+  },
+  "passedCount": 14,
+  "passed": [
+    "Empty ledger",
+    "Partial payment",
+    "Settled invoice",
+    "Wrong customer",
+    "Missing reference",
+    "Excess receipt",
+    "Rejected receipt and pending receipt",
+    "Duplicate candidate",
+    "GST missing",
+    "GST differs",
+    "GST agrees",
+    "Due today",
+    "Projected receipt with costs",
+    "Beyond horizon"
+  ],
+  "triageChecks": [
+    "Valid same-priority recommendation",
+    "Reject lower priority",
+    "Reject invalid index",
+    "Handle provider failure"
+  ]
+}
