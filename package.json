@@ -21,12 +21,12 @@
   },
   "type": "module",
   "scripts": {
-    "build": "node prepare.mjs && next build",
+    "build": "node scripts/prepare.mjs && next build",
     "start": "next start -H 127.0.0.1 -p 3000",
     "db:generate": "drizzle-kit generate",
-    "dev": "node prepare.mjs && next dev --hostname 127.0.0.1 --port 3000",
-    "test": "node evaluate.mjs && node evidence-test.mjs && node tally-test.mjs",
-    "test:browser": "node integration.mjs && node workflow-test.mjs"
+    "dev": "node scripts/prepare.mjs && next dev --hostname 127.0.0.1 --port 3000",
+    "test": "node tests/evaluation/evaluate.mjs && node tests/unit/evidence.test.mjs && node tests/integration/tally.test.mjs",
+    "test:browser": "node tests/integration/dashboard.test.mjs && node tests/integration/workflow.test.mjs"
   },
   "name": "finpilot",
   "version": "1.0.0",

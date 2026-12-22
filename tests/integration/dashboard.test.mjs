@@ -1,5 +1,5 @@
-import {graph} from './graph.js'
-import {analyse} from './ui/finance.js'
+import {graph} from '../../src/agents/graph.js'
+import {analyse} from '../../src/lib/finance.js'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 const base={status:'Approved',party:'A & Co',day:'2026-11-01'}

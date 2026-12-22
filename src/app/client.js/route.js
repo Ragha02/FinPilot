@@ -1,4 +1,4 @@
-import { bundle } from "../../bundle";
+import { bundle } from "../../server/bundle.js";
 export const dynamic = "force-dynamic";
 export function GET(req) {
   const { source, version } = bundle();

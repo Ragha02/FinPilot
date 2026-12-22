@@ -4,7 +4,7 @@
 
 An approved ₹1,18,000 invoice increases receivables. It adds nothing to cash until a receipt is approved. FinPilot follows that distinction from document capture through payment matching, GST review and a 30-day cash projection.
 
-[Quick start](#quick-start) · [Walkthrough](docs/interview.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [TallyPrime setup](TALLY.md)
+[Quick start](#quick-start) · [Walkthrough](docs/interview.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [TallyPrime setup](docs/tally.md)
 
 ![FinPilot dashboard showing a missing GST comparison, a balance chart and a pending expense. All records shown are fictional.](docs/assets/dashboard.png)
 
@@ -54,10 +54,10 @@ The five LangGraph nodes use deterministic accounting rules. Reconciliation pass
 
 | Command | What it checks |
 | --- | --- |
-| `node evaluate.mjs` | Offline graph scenarios, triage policy and synthetic benchmarks |
+| `node tests/evaluation/evaluate.mjs` | Offline graph scenarios, triage policy and synthetic benchmarks |
 | `npm test` | Offline evaluation, in-memory SQLite evidence checks and Tally XML fixtures. Requires Chrome |
 | `npm run test:browser` | Dashboard, mobile layout and receipt workflow. Start the app first and install Chrome |
-| `node scan-test.mjs` | Optional synthetic scan with the app running. Uses Groq quota |
+| `node tests/integration/scan.test.mjs` | Optional synthetic scan with the app running. Uses Groq quota |
 | `npm run build` | Next.js production build |
 
 The offline suite passed **14 graph scenarios** and **4 triage policy tests**. A rules-based amount parser matched **305 of 500** bank messages and abstained on 195. All 2,000 invoice arithmetic checks passed, including detection of a separate set of 2,000 injected ₹1 discrepancies. These results measure arithmetic and parsing. They do not establish vision-model accuracy. See [measured results](docs/results.json) and [dataset licences and methodology](docs/evaluation.md).
@@ -73,8 +73,12 @@ The offline suite passed **14 graph scenarios** and **4 triage policy tests**. A
 
 | Location | Purpose |
 | --- | --- |
-| [app/](app) and [ui/](ui) | Next.js shell, HTTP handlers and dashboard |
-| [graph.js](graph.js), [triage.js](triage.js), [ui/finance.js](ui/finance.js) | Workflow, policy and calculations |
-| [api.js](api.js), [evidence.js](evidence.js), [drizzle/](drizzle) | Ledger, revision controls and database migrations |
-| [groq.js](groq.js) and [tally.js](tally.js) | Server-side integrations |
-| [docs/](docs) | System design, interview script and reproducible results |
+| [src/app](src/app) | Next.js pages and API routes |
+| [src/components](src/components) and [src/styles](src/styles) | Dashboard, invoice scanner, forecasts and other browser views |
+| [src/agents](src/agents) and [src/lib](src/lib) | LangGraph orchestration, triage and finance calculations |
+| [src/server](src/server) | Ledger requests, tool routing and browser bundle |
+| [src/database](src/database) and [drizzle](drizzle) | SQLite connection, schema, migrations and evidence history |
+| [src/services](src/services) | Groq and TallyPrime integrations |
+| [src/benchmarks](src/benchmarks) | Synthetic data, parser and licence |
+| [tests](tests) and [scripts](scripts) | Unit tests, integration tests, evaluation and asset preparation |
+| [docs](docs) | System design, walkthrough, Tally setup and measured results |

@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { graph } from "./graph.js";
-import { analyse } from "./ui/finance.js";
+import { graph } from "../../src/agents/graph.js";
+import { analyse } from "../../src/lib/finance.js";
 import assert from "node:assert/strict";
 const read = (name) =>
-  readFileSync(new URL("./ui/" + name + ".js", import.meta.url), "utf8");
+  readFileSync(new URL("../../src/benchmarks/" + name + ".js", import.meta.url), "utf8");
 const metrics = runInNewContext(
   read("data") +
     ";\n" +

@@ -1,4 +1,4 @@
-import {effectiveRows,confirmEvidence} from './evidence.js'
+import {effectiveRows,confirmEvidence} from '../database/evidence.js'
 const reply = (x, status = 200) =>
   Response.json(x, { status, headers: { "cache-control": "no-store" } });
 function cents(s) {

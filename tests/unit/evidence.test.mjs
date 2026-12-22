@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { api } from "./api.js";
-import { analyse } from "./ui/finance.js";
-import { graph } from "./graph.js";
+import { api } from "../../src/server/ledger.js";
+import { analyse } from "../../src/lib/finance.js";
+import { graph } from "../../src/agents/graph.js";
 process.env.DB_PATH = ":memory:";
-const { DB } = await import("./database.js");
+const { DB } = await import("../../src/database/connection.js");
 async function send(body, status = 200) {
   const res = await api(
     new Request("http://localhost:3000/api/ledger", {

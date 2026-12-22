@@ -1,8 +1,8 @@
-import { readTally } from "./tally.js";
-import { respond } from "./groq.js";
-import { graph } from "./graph.js";
-import { analyse } from "./ui/finance.js";
-import { api } from "./api.js";
+import { readTally } from "../services/tally.js";
+import { respond } from "../services/groq.js";
+import { graph } from "../agents/graph.js";
+import { analyse } from "../lib/finance.js";
+import { api } from "./ledger.js";
 const json = (x, status = 200) =>
   Response.json(x, { status, headers: { "cache-control": "no-store" } });
 export async function tools(req, env, path) {

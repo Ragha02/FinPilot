@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { bundle } from "../bundle";
+import { bundle } from "../server/bundle.js";
 export const dynamic = "force-dynamic";
 export default function Home() {
   const { version } = bundle();

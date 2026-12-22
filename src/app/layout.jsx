@@ -1,5 +1,5 @@
 import "@fontsource-variable/inter";
-import "../ui/style.css";
+import "../styles/dashboard.css";
 export const metadata = { title: "FinPilot · Local finance workspace" };
 export default function Layout({ children }) {
   return (

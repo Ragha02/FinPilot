@@ -1,4 +1,4 @@
-import { readTally } from "./tally.js";
+import { readTally } from "../../src/services/tally.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -39,7 +39,7 @@ try {
     content:
       "const rows=[],today=()=> '2026-01-01',money=String,$=id=>document.getElementById(id),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');" +
       fs
-        .readFileSync("ui/features.js", "utf8")
+        .readFileSync("src/components/tally.js", "utf8")
         .match(/function tally\(\)[\s\S]*/)[0],
   });
   const xml = await p.evaluate(() =>

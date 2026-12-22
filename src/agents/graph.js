@@ -1,6 +1,6 @@
 import { candidates, choose } from "./triage.js";
 import { StateGraph, Annotation, START, END } from "@langchain/langgraph";
-import { analyse } from "./ui/finance.js";
+import { analyse } from "../lib/finance.js";
 const State = Annotation.Root({
   rank: Annotation(),
   decision: Annotation(),

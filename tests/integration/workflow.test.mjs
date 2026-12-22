@@ -1,8 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { api } from "./api.js";
+import { api } from "../../src/server/ledger.js";
 process.env.DB_PATH = ":memory:";
-const { DB } = await import("./database.js");
+const { DB } = await import("../../src/database/connection.js");
 const url = "http://localhost:3000/api/ledger";
 const submit = async (body) =>
   api(
